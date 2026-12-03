@@ -18,6 +18,11 @@ func NewFighter(stats Stats, w equipment.Weapon, s AttackStrategy) *Fighter {
 	return &Fighter{Stats: stats, weapon: w, strategy: s}
 }
 
+func (f *Fighter) Weapon() equipment.Weapon     { return f.weapon }
+func (f *Fighter) Equip(w equipment.Weapon)     { f.weapon = w }
+func (f *Fighter) Strategy() AttackStrategy     { return f.strategy }
+func (f *Fighter) SetStrategy(s AttackStrategy) { f.strategy = s }
+
 func (f *Fighter) Attack(t Target) AttackResult {
 	dmg := f.strategy.Damage(f.weapon.Power(), t)
 	dealt := t.TakeDamage(dmg)

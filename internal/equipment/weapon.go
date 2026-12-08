@@ -31,7 +31,7 @@ type sharpened struct{ wrapper }
 
 func Sharpen(w Weapon) Upgrade { return sharpened{wrapper{w}} }
 
-func (s sharpened) Description() string { return "Sharpened" + s.inner.Description() }
+func (s sharpened) Description() string { return "Sharpened " + s.inner.Description() }
 func (s sharpened) Power() int          { return s.inner.Power() + 3 }
 
 type enchanted struct{ wrapper }
